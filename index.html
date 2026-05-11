@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>FURY–22 · Український клан Destiny 2</title>
+    <link rel="icon" href="assets/clan-icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+    <style>
+        :root {
+            --bg-0: #07070d;
+            --bg-1: #0c0c18;
+            --bg-2: #14142a;
+            --ink: #ECEAF8;
+            --ink-dim: #9893B5;
+            --ink-faint: #5B5878;
+            --violet: #8B5CF6;
+            --violet-deep: #6D28D9;
+            --violet-glow: #B794F6;
+            --arc: #4FC3FF;
+            --gold: #F2C94C;
+            --line: rgba(255, 255, 255, 0.08);
+            --line-strong: rgba(183, 148, 246, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            background: var(--bg-0);
+            color: var(--ink);
+            font-family: "Manrope", system-ui, sans-serif;
+            font-weight: 400;
+            line-height: 1.55;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--violet);
+            color: white;
+        }
+
+        .display {
+            font-family: "Unbounded", "Chakra Petch", sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+
+        .latin {
+            font-family: "Chakra Petch", sans-serif;
+        }
+
+        .mono-label {
+            font-family: "Unbounded", sans-serif;
+            font-weight: 500;
+            font-size: 11px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--ink-dim);
+        }
+
+        /* ---------- Background atmospherics ---------- */
+        .stars {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.6), transparent 60%),
+            radial-gradient(1px 1px at 70% 80%, rgba(255, 255, 255, 0.45), transparent 60%),
+            radial-gradient(1px 1px at 40% 60%, rgba(255, 255, 255, 0.5), transparent 60%),
+            radial-gradient(1.5px 1.5px at 85% 15%, rgba(183, 148, 246, 0.7), transparent 60%),
+            radial-gradient(1px 1px at 10% 85%, rgba(255, 255, 255, 0.5), transparent 60%),
+            radial-gradient(2px 2px at 55% 25%, rgba(183, 148, 246, 0.5), transparent 60%),
+            radial-gradient(1px 1px at 92% 55%, rgba(255, 255, 255, 0.5), transparent 60%),
+            radial-gradient(1px 1px at 5% 50%, rgba(255, 255, 255, 0.4), transparent 60%);
+            background-size: 800px 800px, 600px 600px, 1000px 1000px, 900px 900px, 700px 700px, 1100px 1100px, 850px 850px, 650px 650px;
+            pointer-events: none;
+        }
+
+        .nebula {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(800px 600px at 80% 10%, rgba(109, 40, 217, 0.35), transparent 60%),
+            radial-gradient(700px 500px at 10% 80%, rgba(79, 195, 255, 0.10), transparent 60%),
+            radial-gradient(600px 600px at 50% 50%, rgba(20, 20, 42, 0.6), transparent 70%);
+            pointer-events: none;
+        }
+
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+            pointer-events: none;
+        }
+
+        /* ---------- Layout ---------- */
+        .page {
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* ---------- Nav ---------- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            background: rgba(7, 7, 13, 0.65);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: "Chakra Petch", sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.12em;
+        }
+
+        .brand-mark {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--violet) 0%, var(--violet-deep) 100%);
+            border-radius: 4px;
+            box-shadow: 0 0 24px rgba(139, 92, 246, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+            position: relative;
+        }
+
+        .brand-mark svg,
+        .brand-mark img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .brand .dash {
+            color: var(--violet-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--ink-dim);
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-family: "Unbounded", sans-serif;
+        }
+
+        .nav-links a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-locale {
+            font-family: "Chakra Petch", sans-serif;
+            font-size: 12px;
+            letter-spacing: 0.22em;
+            color: var(--ink-faint);
+            padding: 6px 10px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+        }
+
+        .nav-locale .ua {
+            color: var(--gold);
+        }
+
+        @media (max-width: 760px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* ---------- Buttons ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 22px;
+            font-family: "Unbounded", sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);
+            color: white;
+            box-shadow: 0 0 0 1px rgba(183, 148, 246, 0.4),
+            0 12px 36px -8px rgba(124, 58, 237, 0.55),
+            inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.15) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .btn-primary:hover::after {
+            transform: translateX(100%);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 0 1px rgba(183, 148, 246, 0.6),
+            0 18px 48px -8px rgba(124, 58, 237, 0.7),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            padding: 12px 20px;
+            font-size: 13px;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(139, 92, 246, 0.08);
+            border-color: var(--line-strong);
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            position: relative;
+            padding: 80px 0 120px;
+            min-height: calc(100vh - 68px);
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .hero-eyebrow .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #5BE584;
+            box-shadow: 0 0 12px #5BE584;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .hero h1 {
+            font-family: "Chakra Petch", sans-serif;
+            font-weight: 700;
+            font-size: clamp(64px, 10vw, 156px);
+            line-height: 0.88;
+            letter-spacing: -0.02em;
+            margin-bottom: 28px;
+            background: linear-gradient(180deg, #F8F6FF 0%, #B79CF0 60%, #6D28D9 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 60px rgba(139, 92, 246, 0.3);
+        }
+
+        .hero h1 .dash {
+            -webkit-text-fill-color: var(--violet-glow);
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--ink-dim);
+            max-width: 540px;
+            margin-bottom: 40px;
+            line-height: 1.55;
+        }
+
+        .hero-sub strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* Hero figure */
+        .hero-figure {
+            position: relative;
+            aspect-ratio: 1 / 1.1;
+            display: grid;
+            place-items: center;
+        }
+
+        .hero-figure .ring {
+            position: absolute;
+            inset: 5%;
+            border: 1px solid var(--line-strong);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .hero-figure .ring.r2 {
+            inset: 14%;
+            border-color: rgba(183, 148, 246, 0.15);
+            border-style: dashed;
+            animation: spin 60s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-figure .glow {
+            position: absolute;
+            inset: 15%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.55) 0%, rgba(109, 40, 217, 0.2) 40%, transparent 70%);
+            filter: blur(40px);
+        }
+
+        .hero-figure img.warlock {
+            position: relative;
+            width: 105%;
+            height: 105%;
+            object-fit: contain;
+            filter: drop-shadow(0 30px 60px rgba(109, 40, 217, 0.5)) drop-shadow(0 0 80px rgba(139, 92, 246, 0.3));
+            transform: translateY(-2%);
+            mix-blend-mode: screen;
+        }
+
+        /* Floating ticks around figure */
+        .ticks {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .tick {
+            position: absolute;
+            font-family: "Chakra Petch", sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            color: var(--ink-faint);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tick::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--violet-glow);
+            opacity: 0.6;
+        }
+
+        .tick.t1 {
+            top: 12%;
+            left: -2%;
+        }
+
+        .tick.t2 {
+            top: 45%;
+            right: -2%;
+            flex-direction: row-reverse;
+        }
+
+        .tick.t2::before {
+            background: var(--arc);
+        }
+
+        .tick.t3 {
+            bottom: 18%;
+            left: 4%;
+        }
+
+        /* Hero corner brackets */
+        .corner {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border: 1.5px solid var(--violet-glow);
+            opacity: 0.55;
+        }
+
+        .corner.tl {
+            top: 0;
+            left: 0;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .corner.tr {
+            top: 0;
+            right: 0;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .corner.bl {
+            bottom: 0;
+            left: 0;
+            border-right: none;
+            border-top: none;
+        }
+
+        .corner.br {
+            bottom: 0;
+            right: 0;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* Hero stats strip */
+        .hero-stats {
+            margin-top: 64px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+            padding-top: 32px;
+            border-top: 1px solid var(--line);
+        }
+
+        .stat .num {
+            font-family: "Unbounded", sans-serif;
+            font-weight: 700;
+            font-size: 38px;
+            line-height: 1;
+            color: var(--ink);
+        }
+
+        .stat .num .accent {
+            color: var(--violet-glow);
+        }
+
+        .stat .lbl {
+            margin-top: 10px;
+            font-family: "Unbounded", sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .hero-figure {
+                aspect-ratio: 1 / 1;
+                max-width: 480px;
+                margin: 40px auto 0;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+        }
+
+        /* ---------- Section base ---------- */
+        section.block {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 40px;
+            margin-bottom: 56px;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 24px;
+        }
+
+        .section-head .label-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .section-head .label-row .num {
+            font-family: "Unbounded", sans-serif;
+            color: var(--violet-glow);
+            font-size: 11px;
+            letter-spacing: 0.2em;
+        }
+
+        .section-head h2 {
+            font-family: "Unbounded", sans-serif;
+            font-weight: 700;
+            font-size: clamp(36px, 5vw, 60px);
+            line-height: 1;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+
+        .section-head .lede {
+            max-width: 380px;
+            color: var(--ink-dim);
+            font-size: 16px;
+        }
+
+        @media (max-width: 760px) {
+            .section-head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* ---------- Manifesto ---------- */
+        .manifesto {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .manifesto-text p {
+            font-size: 19px;
+            color: var(--ink);
+            margin-bottom: 22px;
+            line-height: 1.65;
+        }
+
+        .manifesto-text p:last-child {
+            color: var(--ink-dim);
+            font-size: 17px;
+        }
+
+        .manifesto-quote {
+            border-left: 2px solid var(--violet);
+            padding: 16px 24px;
+            background: linear-gradient(90deg, rgba(139, 92, 246, 0.08), transparent);
+            margin: 28px 0;
+        }
+
+        .manifesto-quote .q {
+            font-family: "Unbounded", sans-serif;
+            font-weight: 600;
+            font-size: 20px;
+            line-height: 1.4;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .manifesto-quote .cite {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+            font-family: "Unbounded", sans-serif;
+        }
+
+        .manifesto-figure {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            border: 1px solid var(--line);
+            background: radial-gradient(circle at 70% 30%, rgba(79, 195, 255, 0.25), transparent 60%),
+            linear-gradient(180deg, var(--bg-1), var(--bg-0));
+            overflow: hidden;
+        }
+
+        .manifesto-figure img {
+            position: absolute;
+            bottom: -2%;
+            right: -8%;
+            width: 110%;
+            filter: drop-shadow(0 0 40px rgba(79, 195, 255, 0.3));
+        }
+
+        .manifesto-figure .corner {
+            opacity: 0.6;
+        }
+
+        .manifesto-figure .label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-family: "Chakra Petch", sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--arc);
+        }
+
+        .manifesto-figure .id {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-family: "Unbounded", sans-serif;
+            color: var(--ink);
+        }
+
+        .manifesto-figure .id .small {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            color: var(--ink-faint);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .manifesto-figure .id .big {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 900px) {
+            .manifesto {
+                grid-template-columns: 1fr;
+            }
+
+            .manifesto-figure {
+                max-width: 380px;
+            }
+        }
+
+        /* ---------- Activities ---------- */
+        .activities {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .act-card {
+            position: relative;
+            padding: 28px 24px;
+            background: linear-gradient(180deg, rgba(139, 92, 246, 0.04) 0%, rgba(20, 20, 42, 0.6) 100%);
+            border: 1px solid var(--line);
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .act-card:hover {
+            border-color: var(--line-strong);
+            transform: translateY(-4px);
+            background: linear-gradient(180deg, rgba(139, 92, 246, 0.10) 0%, rgba(20, 20, 42, 0.7) 100%);
+        }
+
+        .act-card .icon {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--line-strong);
+            display: grid;
+            place-items: center;
+            margin-bottom: 24px;
+            background: rgba(139, 92, 246, 0.08);
+            color: var(--violet-glow);
+            border-radius: 4px;
+        }
+
+        .act-card .icon svg,
+        .act-card .icon img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+        }
+
+        .act-card .num-tag {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-family: "Chakra Petch", sans-serif;
+            font-size: 11px;
+            color: var(--ink-faint);
+            letter-spacing: 0.2em;
+        }
+
+        .act-card h3 {
+            font-family: "Unbounded", sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            line-height: 1.15;
+            margin-bottom: 10px;
+            letter-spacing: 0;
+        }
+
+        .act-card .level {
+            font-family: "Unbounded", sans-serif;
+            font-size: 10px;
+            color: var(--violet-glow);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .act-card p {
+            color: var(--ink-dim);
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .act-card .bottom-bar {
+            margin-top: auto;
+            padding-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            font-family: "Chakra Petch", sans-serif;
+            font-size: 11px;
+            color: var(--ink-faint);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            border-top: 1px solid var(--line);
+        }
+
+        .act-card .bottom-bar .ok {
+            color: #5BE584;
+        }
+
+        .act-card .bottom-bar .not-ok {
+            color: #CE2029;
+        }
+
+        @media (max-width: 900px) {
+            .activities {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .activities {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ---------- Schedule / Roster preview ---------- */
+        .roster {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .roster-figure {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            background: radial-gradient(circle at 30% 40%, rgba(139, 92, 246, 0.4), transparent 60%),
+            linear-gradient(180deg, var(--bg-2) 0%, var(--bg-0) 100%);
+            border: 1px solid var(--line);
+            overflow: hidden;
+        }
+
+        .roster-figure img {
+            position: absolute;
+            bottom: -5%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            filter: drop-shadow(0 20px 60px rgba(139, 92, 246, 0.5));
+        }
+
+        .roster-figure .scanline {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                    0deg,
+                    transparent 0,
+                    transparent 3px,
+                    rgba(255, 255, 255, 0.015) 3px,
+                    rgba(255, 255, 255, 0.015) 4px
+            );
+            pointer-events: none;
+        }
+
+        .roster-figure .info {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            right: 24px;
+            display: flex;
+            justify-content: space-between;
+            font-family: "Unbounded", sans-serif;
+            z-index: 2;
+        }
+
+        .roster-figure .info .col {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-faint);
+        }
+
+        .roster-figure .info .col strong {
+            display: block;
+            color: var(--ink);
+            font-size: 13px;
+            margin-top: 6px;
+            letter-spacing: 0.1em;
+        }
+
+        .schedule h3 {
+            font-family: "Unbounded", sans-serif;
+            font-weight: 700;
+            font-size: 28px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .schedule > p {
+            color: var(--ink-dim);
+            margin-bottom: 32px;
+            font-size: 16px;
+        }
+
+        .sched-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .sched-row {
+            display: grid;
+            grid-template-columns: 90px 1fr auto;
+            gap: 20px;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .sched-row:last-child {
+            border-bottom: none;
+        }
+
+        .sched-day {
+            font-family: "Unbounded", sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--violet-glow);
+        }
+
+        .sched-title {
+            font-family: "Unbounded", sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .sched-title .meta {
+            color: var(--ink-dim);
+            font-size: 13px;
+            margin-top: 4px;
+            font-family: "Manrope", sans-serif;
+            font-weight: 400;
+        }
+
+        .sched-time {
+            font-family: "Chakra Petch", sans-serif;
+            font-size: 14px;
+            color: var(--ink-dim);
+            letter-spacing: 0.1em;
+        }
+
+        @media (max-width: 900px) {
+            .roster {
+                grid-template-columns: 1fr;
+            }
+
+            .roster-figure {
+                max-width: 420px;
+                margin: 0 auto;
+            }
+        }
+
+        /* ---------- CTA ---------- */
+        .cta-block {
+            position: relative;
+            padding: 100px 56px;
+            margin: 40px 0;
+            border: 1px solid var(--line-strong);
+            background: radial-gradient(800px 300px at 30% 20%, rgba(139, 92, 246, 0.25), transparent 70%),
+            radial-gradient(600px 400px at 90% 80%, rgba(79, 195, 255, 0.10), transparent 70%),
+            linear-gradient(180deg, rgba(20, 20, 42, 0.7), rgba(7, 7, 13, 0.7));
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .cta-block .corner {
+            opacity: 0.6;
+        }
+
+        .cta-block .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            border: 1px solid var(--line-strong);
+            border-radius: 999px;
+            background: rgba(139, 92, 246, 0.1);
+            font-family: "Unbounded", sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--violet-glow);
+            margin-bottom: 24px;
+        }
+
+        .cta-block .badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #5BE584;
+            box-shadow: 0 0 10px #5BE584;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .cta-block h2 {
+            font-family: "Unbounded", sans-serif;
+            font-weight: 700;
+            font-size: clamp(36px, 5.5vw, 64px);
+            line-height: 1;
+            letter-spacing: -0.01em;
+            margin-bottom: 20px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #B79CF0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-block p {
+            color: var(--ink-dim);
+            font-size: 18px;
+            max-width: 540px;
+            margin: 0 auto 40px;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-discord {
+            background: linear-gradient(135deg, #5865F2 0%, #4752C4 100%);
+            color: white;
+            padding: 18px 32px;
+            font-size: 15px;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1),
+            0 16px 48px -8px rgba(88, 101, 242, 0.6),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-discord:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2),
+            0 24px 64px -8px rgba(88, 101, 242, 0.8),
+            inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-discord svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .cta-meta {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            font-family: "Unbounded", sans-serif;
+            font-size: 10px;
+            color: var(--ink-faint);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            flex-wrap: wrap;
+        }
+
+        .cta-meta span strong {
+            color: var(--ink);
+            margin-left: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .cta-block {
+                padding: 60px 24px;
+            }
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 48px 0 40px;
+            margin-top: 60px;
+        }
+
+        .foot-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .foot-grid .small {
+            font-size: 11px;
+            color: var(--ink-faint);
+            font-family: "Unbounded", sans-serif;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .foot-ua {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: "Unbounded", sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-dim);
+        }
+
+        .foot-ua .flag {
+            display: inline-block;
+            width: 22px;
+            height: 14px;
+            background: linear-gradient(180deg, #4FA8FF 0%, #4FA8FF 50%, #F2C94C 50%, #F2C94C 100%);
+            border-radius: 1px;
+        }
+
+        /* ---------- Marquee ---------- */
+        .marquee {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            padding: 18px 0;
+            overflow: hidden;
+            background: rgba(139, 92, 246, 0.03);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 60px;
+            animation: marquee 40s linear infinite;
+            white-space: nowrap;
+            font-family: "Unbounded", sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--ink-dim);
+            width: max-content;
+        }
+
+        .marquee-track span {
+            display: inline-flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .marquee-track .star {
+            color: var(--violet-glow);
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="nebula"></div>
+<div class="grid-overlay"></div>
+
+<div class="page">
+
+    <nav>
+        <div class="container nav-inner">
+            <div class="brand">
+                <div class="brand-mark">
+                    <img src="assets/clan-icon.png" alt="FURY-22 Logo"/>
+                </div>
+                FURY<span class="dash">–</span>22
+            </div>
+            <div class="nav-links">
+                <a href="#manifest">Маніфест</a>
+                <a href="#activities">Активності</a>
+                <a href="#schedule">Розклад</a>
+                <a href="#join">Долучитися</a>
+            </div>
+            <div class="nav-cta">
+                <div class="nav-locale">UA <span class="ua">●</span></div>
+                <a href="#join" class="btn btn-ghost">Discord</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-grid">
+
+                <div class="hero-text">
+                    <div class="hero-eyebrow">
+                        <span class="dot"></span>
+                        <span class="mono-label">Набір відкритий · Renegades</span>
+                    </div>
+
+                    <h1>FURY<span class="dash">–</span>22</h1>
+
+                    <p class="hero-sub">
+                        Український клан <strong>Destiny&nbsp;2</strong>. Збираємо вартових, які грають заради
+                        результату — і тих, хто шукає своїх. Граємо разом, тримаємо стандарт, вітаємо новачків!
+                    </p>
+
+                    <div class="hero-ctas">
+                        <a href="#join" class="btn btn-primary">
+                            Приєднатися до Discord
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M13 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                        <a href="#manifest" class="btn btn-ghost">Хто ми</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="num">168<span class="accent">+</span></div>
+                            <div class="lbl">Стражів</div>
+                        </div>
+                        <div class="stat">
+                            <div class="num">500+</div>
+                            <div class="lbl">Рейдів</div>
+                        </div>
+                        <div class="stat">
+                            <div class="num">2023</div>
+                            <div class="lbl">Засновано</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-figure">
+                    <div class="corner tl"></div>
+                    <div class="corner tr"></div>
+                    <div class="corner bl"></div>
+                    <div class="corner br"></div>
+                    <div class="ring"></div>
+                    <div class="ring r2"></div>
+                    <div class="glow"></div>
+                    <img class="warlock" src="assets/warlock.webp" alt="Warlock"/>
+                    <div class="ticks">
+                        <div class="tick t1">SUBCLASS · VOID</div>
+                        <div class="tick t2">CLASS · WARLOCK</div>
+                        <div class="tick t3">ID · 4297·22</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+        <div class="marquee-track">
+            <span>FURY–22 <span class="star">✦</span> Український клан <span class="star">✦</span> Destiny 2 <span
+                    class="star">✦</span> Рейди · Підземелля · Випробування <span
+                    class="star">✦</span> Слава Україні <span class="star">✦</span> Світло з України <span class="star">✦</span></span>
+            <span>FURY–22 <span class="star">✦</span> Український клан <span class="star">✦</span> Destiny 2 <span
+                    class="star">✦</span> Рейди · Підземелля · Випробування <span
+                    class="star">✦</span> Слава Україні <span class="star">✦</span> Світло з України <span class="star">✦</span></span>
+        </div>
+    </div>
+
+    <!-- MANIFESTO -->
+    <section class="block" id="manifest">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <div class="label-row">
+                        <span class="num">/ 01</span>
+                        <span class="mono-label">Маніфест</span>
+                    </div>
+                    <h2>Хто ми</h2>
+                </div>
+                <div class="lede">
+                    Клан створений українцями для українців. Без токсичності, без росіян, без зайвих слів — тільки
+                    команда, рейд і результат.
+                </div>
+            </div>
+
+            <div class="manifesto">
+                <div class="manifesto-text">
+                    <p>
+                        <strong>FURY - 22</strong> - це не просто значок у профілі чи статус. Це група людей, які
+                        вирішили: можна грати серйозно та лишатися людьми!
+                    </p>
+
+                    <div class="manifesto-quote">
+                        <div class="q">«Ми прагнемо розвивати наше ком'юніті, та з нетерпінням чекаємо як нових гравців,
+                            так і козаків - ветеранів.»
+                        </div>
+                        <div class="cite">— Принципи клану</div>
+                    </div>
+
+                    <p>
+                        Ми проходимо актуальні рейди, коли збирається команда, тягнемо новачків крізь перші підземелля, і не
+                        залишаємо нікого збирати скарби самотужки. Маємо багато досвідчених гравців, готових показати
+                        будь-який данж чи рейд та допомогти з будь-якою активністю.
+                    </p>
+                    <p>
+                        Підходить гравець будь-якого рівня. Головне — повага, мікрофон і бажання вчитися. Решту
+                        покажемо. У нас немає мовного імперативу. Кожен учасник клану спілкується зручною для себе
+                        мовою. Головне, щоб чітко знали напрямок воєнного корабля)
+                    </p>
+                </div>
+
+                <div class="manifesto-figure">
+                    <div class="corner tl"></div>
+                    <div class="corner tr"></div>
+                    <div class="corner bl"></div>
+                    <div class="corner br"></div>
+                    <div class="label">// WARLOCK · ARC</div>
+                    <img src="assets/warlock-arc.webp" alt=""/>
+                    <div class="id">
+                        <div class="small">Призначення</div>
+                        <div class="big">Підтримка</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section class="block" id="activities">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <div class="label-row">
+                        <span class="num">/ 02</span>
+                        <span class="mono-label">Активності</span>
+                    </div>
+                    <h2>Чим займаємось</h2>
+                </div>
+                <div class="lede">
+                    Чотири основні напрямки. Маємо досвідчених гравців для допомоги з будь-якою активністю.
+                </div>
+            </div>
+
+            <div class="activities">
+
+                <div class="act-card">
+                    <div class="num-tag">// 01</div>
+                    <div class="icon">
+                        <img src="assets/raid-omen.webp" alt="Raid Omen"/>
+                    </div>
+                    <h3>Рейди</h3>
+                    <div class="level">End-game · 6 гравців</div>
+                    <p>Проходимо старі та нові рейди, як тільки збирається група. Готові навчати новачків та допомагати з екзотиками.</p>
+                    <div class="bottom-bar">
+                        <span>За збором</span>
+                        <span class="ok">● ПО ЗБОРУ</span>
+                    </div>
+                </div>
+
+                <div class="act-card">
+                    <div class="num-tag">// 02</div>
+                    <div class="icon">
+                        <img src="assets/skull.webp" alt="Dungeon Skull"/>
+                    </div>
+                    <h3>Підземелля</h3>
+                    <div class="level">Mid · 3 гравці</div>
+                    <p>Покажемо будь-який данж, допоможемо з фармом чи квестами. Solo flawless — підтримуємо порадами.</p>
+                    <div class="bottom-bar">
+                        <span>Будь-коли</span>
+                        <span class="ok">● ЗА ЗАПИТОМ</span>
+                    </div>
+                </div>
+
+                <div class="act-card">
+                    <div class="num-tag">// 03</div>
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12 L12 3 L21 12 L12 21 Z"></path>
+                            <path d="M8 12 L12 8 L16 12 L12 16 Z"></path>
+                        </svg>
+                    </div>
+                    <h3>Випробування</h3>
+                    <div class="level">PvP · 3 гравці</div>
+                    <p>Trials of Osiris, Competitive, Iron Banner. Збираємо трійки за наявності охочих, допомагаємо рости у PvP.</p>
+                    <div class="bottom-bar">
+                        <span>Fri – Mon</span>
+                        <span class="ok">● ЗА ЗАПИТОМ</span>
+                    </div>
+                </div>
+
+                <div class="act-card">
+                    <div class="num-tag">// 04</div>
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 5 L19 5 L19 19 L5 19 Z"></path>
+                            <path d="M9 5 V9 H5 M19 9 H15 V5 M15 19 V15 H19 M5 15 H9 V19"></path>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                    </div>
+                    <h3>Сезонка</h3>
+                    <div class="level">Co-op · 1–3</div>
+                    <p>Сезонний контент, екзотичні квести, патерн-фарм. Допоможемо закрити Pinnacle та отримати бажаний титул.</p>
+                    <div class="bottom-bar">
+                        <span>Увесь час</span>
+                        <span class="ok">● ДОПОМОЖЕМО</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SCHEDULE / ROSTER -->
+    <section class="block" id="schedule">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <div class="label-row">
+                        <span class="num">/ 03</span>
+                        <span class="mono-label">Розклад</span>
+                    </div>
+                    <h2>Тижневий ритм</h2>
+                </div>
+                <div class="lede">
+                    Час за Києвом (UTC+2). Збори відбуваються гнучко за домовленістю в нашому Discord.
+                </div>
+            </div>
+
+            <div class="roster">
+
+                <div class="roster-figure">
+                    <div class="info">
+                        <div class="col">Клас<strong>HUNTER</strong></div>
+                        <div class="col" style="text-align:right">Підклас<strong>???</strong></div>
+                    </div>
+                    <img src="assets/hunter.webp" alt=""/>
+                    <div class="scanline"></div>
+                </div>
+
+                <div class="schedule">
+                    <h3>Що ми робимо разом</h3>
+                    <p>У нас немає жорсткого графіку — ми граємо, коли є час та бажання. Більшість активностей збирається за запитом у каналі #пошук-інше.</p>
+
+                    <div class="sched-list">
+                        <div class="sched-row">
+                            <div class="sched-day">Пн</div>
+                            <div class="sched-title">Master Nightfall
+                                <div class="meta">Адепт-зброя, фарм Cipher</div>
+                            </div>
+                            <div class="sched-time">20:00</div>
+                        </div>
+                        <div class="sched-row">
+                            <div class="sched-day">Вт</div>
+                            <div class="sched-title">Рейд — актуальний контент
+                                <div class="meta">Звичайний рівень, для нових</div>
+                            </div>
+                            <div class="sched-time">21:00</div>
+                        </div>
+                        <div class="sched-row">
+                            <div class="sched-day">Ср</div>
+                            <div class="sched-title">Підземелля + Solo-практика
+                                <div class="meta">Будь-яке з пулу, ведучий є</div>
+                            </div>
+                            <div class="sched-time">20:00</div>
+                        </div>
+                        <div class="sched-row">
+                            <div class="sched-day">Пт</div>
+                            <div class="sched-title">Trials of Osiris
+                                <div class="meta">Збираємо трійки за рангом</div>
+                            </div>
+                            <div class="sched-time">21:00</div>
+                        </div>
+                        <div class="sched-row">
+                            <div class="sched-day">Сб</div>
+                            <div class="sched-title">Хардовий рейд (Contest / Master)
+                                <div class="meta">За попереднім записом</div>
+                            </div>
+                            <div class="sched-time">18:00</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / JOIN -->
+    <section class="block" id="join" style="padding-top: 60px;">
+        <div class="container">
+            <div class="cta-block">
+                <div class="corner tl"></div>
+                <div class="corner tr"></div>
+                <div class="corner bl"></div>
+                <div class="corner br"></div>
+
+                <div class="badge">
+                    <span class="dot"></span>
+                    Набір відкритий
+                </div>
+                <h2>Світло з України.<br/>Долучайся.</h2>
+                <p>
+                    Усе спілкування — у Discord. Заходь, представся в каналі #привітання, і ми скоординуємо тебе на
+                    найближчу активність.
+                </p>
+
+                <div class="cta-actions">
+                    <a href="https://discord.gg/EANyCGK7rZ" target="_blank" rel="noopener" class="btn btn-discord">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09c-.01-.02-.04-.03-.07-.03c-1.5.26-2.93.71-4.27 1.33c-.01 0-.02.01-.03.02c-2.72 4.07-3.47 8.03-3.1 11.95c0 .02.01.04.03.05c1.8 1.32 3.53 2.12 5.24 2.65c.03.01.06 0 .07-.02c.4-.55.76-1.13 1.07-1.74c.02-.04 0-.08-.04-.09c-.57-.22-1.11-.48-1.64-.78c-.04-.02-.04-.08-.01-.11c.11-.08.22-.17.33-.25c.02-.02.05-.02.07-.01c3.44 1.57 7.15 1.57 10.55 0c.02-.01.05 0 .07.01c.11.09.22.17.33.26c.04.03.04.09-.01.11c-.52.31-1.07.56-1.64.78c-.04.01-.05.06-.04.09c.32.61.68 1.19 1.07 1.74c.03.01.06.02.09.01c1.72-.53 3.45-1.33 5.25-2.65c.02-.01.03-.03.03-.05c.44-4.53-.73-8.46-3.1-11.95c-.01-.01-.02-.02-.04-.02M8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.84 2.12-1.89 2.12m6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.83 2.12-1.89 2.12"/>
+                        </svg>
+                        Долучитися до Discord
+                    </a>
+                    <a href="https://www.bungie.net/7/en/Clan/Profile/4867387" target="_blank" class="btn btn-ghost">Bungie
+                        профіль клану</a>
+                </div>
+
+                <div class="cta-meta">
+                    <span>Платформи:<strong>PC · PS · Xbox</strong></span>
+                    <span>Мова:<strong>Українська</strong></span>
+                    <span>Регіон:<strong>EU</strong></span>
+                    <span>Вік:<strong>14+</strong></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container foot-grid">
+            <div class="brand">
+                <div class="brand-mark">
+                    <img src="assets/clan-icon.png" alt="FURY-22 Logo"/>
+                </div>
+                FURY<span class="dash">–</span>22
+            </div>
+            <div class="small">© 2023–2026 · Неофіційний фан-клан · Destiny 2 © Bungie</div>
+            <div class="foot-ua">
+                <span class="flag"></span>
+                Made in Ukraine by ikeepcalm
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+</body>
+</html>
